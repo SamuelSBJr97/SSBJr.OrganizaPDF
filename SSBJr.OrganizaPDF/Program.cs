@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 using Microsoft.ML;
 using Microsoft.ML.Data;
 using UglyToad.PdfPig;
+using Microsoft.Extensions.Configuration;
 
 namespace SSBJr.OrganizaPDF
 {
@@ -28,9 +29,7 @@ namespace SSBJr.OrganizaPDF
 
             var mlContext = new MLContext();
 
-            // 🔹 Carregar dados de treino do JSON
             var dadosTreino = CarregarTreino(arquivoTreino);
-
             var treinoData = mlContext.Data.LoadFromEnumerable(dadosTreino);
 
             var pipeline = mlContext.Transforms.Text.FeaturizeText("Features", nameof(Documento.Texto))
@@ -39,10 +38,8 @@ namespace SSBJr.OrganizaPDF
                 .Append(mlContext.Transforms.Conversion.MapKeyToValue("PredictedLabel"));
 
             var modelo = pipeline.Fit(treinoData);
-
             var engine = mlContext.Model.CreatePredictionEngine<Documento, PredicaoDetalhada>(modelo);
 
-            // Obter mapeamento de índices para categorias
             var labelBuffer = new VBuffer<ReadOnlyMemory<char>>();
             var transformed = pipeline.Fit(treinoData).Transform(treinoData);
             var labelColumn = transformed.Schema["Label"];
@@ -64,7 +61,6 @@ namespace SSBJr.OrganizaPDF
                 string destinoArquivo = Path.Combine(destino, Path.GetFileName(arquivo));
                 File.Copy(arquivo, destinoArquivo, true);
 
-                // 🔹 Output detalhado
                 Console.WriteLine($"\nPDF: {Path.GetFileName(arquivo)}");
                 Console.WriteLine($"Categoria Prevista: {categoria}");
                 Console.WriteLine("Probabilidades por categoria:");
@@ -74,24 +70,43 @@ namespace SSBJr.OrganizaPDF
                 }
             }
 
-            Console.WriteLine("\n✅ Organização concluída com classificação bilíngue e PDFs grandes!");
+            Console.WriteLine("\n✅ Organização concluída!");
         }
 
-        // Extrai texto de PDFs grandes, até maxPaginas (padrão 50)
         private static string ExtrairTextoPDFGrande(string caminhoPdf, int maxPaginas = 50)
         {
-            using var pdf = PdfDocument.Open(caminhoPdf);
-            using var writer = new StringWriter();
+            FileInfo fi = new FileInfo(caminhoPdf);
 
-            int count = 0;
-            foreach (var pagina in pdf.GetPages())
+            if (fi.Length < 2_000_000_000) // Menor que 2 GB
             {
-                writer.WriteLine(pagina.Text);
-                count++;
-                if (count >= maxPaginas) break;
+                using var pdf = PdfDocument.Open(caminhoPdf);
+                using var writer = new StringWriter();
+                int count = 0;
+                foreach (var pagina in pdf.GetPages())
+                {
+                    writer.WriteLine(pagina.Text);
+                    count++;
+                    if (count >= maxPaginas) break;
+                }
+                return writer.ToString();
             }
+            else
+            {
+                return ExtrairTextoPDFParcial(caminhoPdf, 50_000_000);
+            }
+        }
 
-            return writer.ToString();
+        private static string ExtrairTextoPDFParcial(string caminhoPdf, int maxBytes)
+        {
+            using FileStream fs = new FileStream(caminhoPdf, FileMode.Open, FileAccess.Read);
+            byte[] buffer = new byte[Math.Min(maxBytes, fs.Length)];
+            fs.Read(buffer, 0, buffer.Length);
+
+            string textoBruto = System.Text.Encoding.UTF8.GetString(buffer);
+            textoBruto = Regex.Replace(textoBruto, @"[^\p{L}\p{N}\s]", " ");
+            textoBruto = textoBruto.ToLowerInvariant();
+
+            return textoBruto;
         }
 
         private static List<Documento> CarregarTreino(string arquivoJson)
@@ -116,12 +131,43 @@ namespace SSBJr.OrganizaPDF
     {
         static void Main()
         {
-            string pastaOrigem = @"E:\Livros";
-            string pastaDestino = @"E:\Livros\Organizados";
-            string arquivoTreino = @"Treino.json";
+            // 🔹 Configuração via appsettings.json
+            var config = new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                .Build();
 
-            // maxPaginas limita leitura de PDFs grandes
-            Organizador.Executar(pastaOrigem, pastaDestino, arquivoTreino, maxPaginas: 50);
+            var arquivoJson = "appsettings.json";
+
+            if (!File.Exists(arquivoJson))
+                throw new FileNotFoundException($"Arquivo de treino não encontrado: {arquivoJson}");
+
+            using FileStream fs = File.OpenRead(arquivoJson);
+            var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+
+            string pastaOrigem = config["PastaOrigem"];
+            string pastaDestino = config["PastaDestino"];
+            string arquivoTreino = config["ArquivoTreino"];
+
+            if (string.IsNullOrWhiteSpace(pastaOrigem) ||
+                string.IsNullOrWhiteSpace(pastaDestino) ||
+                string.IsNullOrWhiteSpace(arquivoTreino))
+            {
+                Console.WriteLine("Erro: parâmetros obrigatórios não encontrados no appsettings.json.");
+                Console.WriteLine("Exemplo de appsettings.json:");
+                Console.WriteLine("{");
+                Console.WriteLine(@"  ""PastaOrigem"": ""C:\\PDFs"",");
+                Console.WriteLine(@"  ""PastaDestino"": ""C:\\PDFsOrganizados"",");
+                Console.WriteLine(@"  ""ArquivoTreino"": ""Treino.json""");
+                Console.WriteLine("}");
+                return;
+            }
+
+            Console.WriteLine($"Origem: {pastaOrigem}");
+            Console.WriteLine($"Destino: {pastaDestino}");
+            Console.WriteLine($"Treino: {arquivoTreino}");
+
+            Organizador.Executar(pastaOrigem, pastaDestino, arquivoTreino, maxPaginas: 100);
         }
     }
 }

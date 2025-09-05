@@ -1,82 +1,226 @@
 [
   {
-    "Texto": "equação álgebra cálculo integral derivada geometria trigonometria logaritmo estatística math mathematics algebra calculus geometry trigonometry probability statistics",
+    "Texto": "português gramática língua ensino leitura escrita",
+    "Categoria": "Português"
+  },
+  {
+    "Texto": "mathematics algebra calculus geometry trigonometry",
     "Categoria": "Matematica"
   },
   {
-    "Texto": "números primos funções equações diferenciais estatística combinatória matrix vectors probability linear algebra",
+    "Texto": "software development programming .net c# java python",
+    "Categoria": "Software"
+  },
+  {
+    "Texto": "physics mechanics thermodynamics quantum relativity",
+    "Categoria": "Fisica"
+  },
+  {
+    "Texto": "chemistry organic inorganic reactions compounds",
+    "Categoria": "Quimica"
+  },
+  {
+    "Texto": "biology genetics evolution cells anatomy",
+    "Categoria": "Biologia"
+  },
+  {
+    "Texto": "history world wars civilizations ancient modern",
+    "Categoria": "Historia"
+  },
+  {
+    "Texto": "neuroscience brain cognition neurons psychology",
+    "Categoria": "Neuroscience"
+  },
+  {
+    "Texto": "philosophy ethics logic metaphysics epistemology",
+    "Categoria": "Filosofia"
+  },
+  {
+    "Texto": "engineering civil mechanical electrical computer",
+    "Categoria": "Engenharia"
+  },
+  {
+    "Texto": "economics finance markets trade investment",
+    "Categoria": "Economia"
+  },
+  {
+    "Texto": "psychology behavior cognition therapy mental health",
+    "Categoria": "Psicologia"
+  },
+  {
+    "Texto": "art painting sculpture music literature creativity",
+    "Categoria": "Arte"
+  },
+  {
+    "Texto": "literature poetry novels short stories drama",
+    "Categoria": "Literatura"
+  },
+  {
+    "Texto": "geography maps countries climate environment",
+    "Categoria": "Geografia"
+  },
+  {
+    "Texto": "astronomy stars planets galaxies universe cosmology",
+    "Categoria": "Astronomia"
+  },
+  {
+    "Texto": "medicine anatomy physiology surgery pharmacology",
+    "Categoria": "Medicina"
+  },
+  {
+    "Texto": "law legislation justice courts rights constitution",
+    "Categoria": "Direito"
+  },
+  {
+    "Texto": "politics government elections diplomacy policy",
+    "Categoria": "Politica"
+  },
+  {
+    "Texto": "environment ecology sustainability climate conservation",
+    "Categoria": "Meio Ambiente"
+  },
+  {
+    "Texto": "linguistics syntax semantics phonetics morphology",
+    "Categoria": "Linguistica"
+  },
+  {
+    "Texto": "robotics automation ai machine learning sensors",
+    "Categoria": "Robótica"
+  },
+  {
+    "Texto": "data science statistics analytics big data modeling",
+    "Categoria": "DataScience"
+  },
+  {
+    "Texto": "cybersecurity networks encryption hacking safety",
+    "Categoria": "Segurança"
+  },
+  {
+    "Texto": "architecture design buildings urban planning",
+    "Categoria": "Arquitetura"
+  },
+  {
+    "Texto": "music theory composition instruments sound",
+    "Categoria": "Musica"
+  },
+  {
+    "Texto": "theater acting drama performance stage",
+    "Categoria": "Teatro"
+  },
+  {
+    "Texto": "cinema film movies directing screenwriting",
+    "Categoria": "Cinema"
+  },
+  {
+    "Texto": "philosophy logic critical thinking reasoning",
+    "Categoria": "Filosofia"
+  },
+  {
+    "Texto": "psychology mental behavior cognitive neuroscience",
+    "Categoria": "Psicologia"
+  },
+  {
+    "Texto": "marketing branding advertising digital sales",
+    "Categoria": "Marketing"
+  },
+  {
+    "Texto": "business management leadership entrepreneurship strategy",
+    "Categoria": "Negocios"
+  },
+  {
+    "Texto": "statistics probability data analysis regression",
+    "Categoria": "Estatistica"
+  },
+  {
+    "Texto": "engineering software hardware electronics circuits",
+    "Categoria": "Engenharia"
+  },
+  {
+    "Texto": "mathematics geometry topology linear algebra",
     "Categoria": "Matematica"
   },
   {
-    "Texto": "gramática literatura redação português sintaxe semântica ortografia morfologia interpretação de texto grammar writing reading language linguistics portuguese",
-    "Categoria": "Portugues"
-  },
-  {
-    "Texto": "literature poetry essay comprehension reading writing grammar linguistics language skills english reading analysis",
-    "Categoria": "Portugues"
-  },
-  {
-    "Texto": "programação software algoritmo código computador inteligência artificial linguagem c# asp.net mvc entity framework sql server javascript html css visual studio cloud azure aws programming development software engineering coding design patterns microservices api rest graphql devops docker kubernetes",
-    "Categoria": "Software"
-  },
-  {
-    "Texto": "java python typescript kotlin php programming coding software development system architecture computer science database algorithms data structures api",
-    "Categoria": "Software"
-  },
-  {
-    "Texto": "física mecânica movimento energia força eletricidade termodinâmica relatividade óptica ondas gravidade velocidade aceleração physics mechanics relativity quantum energy motion force acceleration optics",
-    "Categoria": "Fisica"
-  },
-  {
-    "Texto": "quantum mechanics thermodynamics electricity magnetism optics classical physics forces motion energy",
-    "Categoria": "Fisica"
-  },
-  {
-    "Texto": "química reação molécula átomo ácido base elemento orgânica inorgânica tabela periódica ligação catalisador solução ph chemistry molecule atom reaction organic inorganic periodic table acid base bond",
-    "Categoria": "Quimica"
-  },
-  {
-    "Texto": "organic chemistry inorganic chemistry biochemistry physical chemistry analytical chemistry molecular structure reactions compounds",
-    "Categoria": "Quimica"
-  },
-  {
-    "Texto": "biologia célula genética ecologia evolução organismo fisiologia dna rna mitocôndria fotossíntese zoologia botânica microbiologia biology cell genetics ecology evolution organism physiology dna rna mitochondria photosynthesis zoology botany microbiology",
+    "Texto": "biology microbiology virology genetics evolution",
     "Categoria": "Biologia"
   },
   {
-    "Texto": "genetics evolution ecology microbiology anatomy physiology botany zoology organism cell dna rna photosynthesis biology life science",
-    "Categoria": "Biologia"
-  },
-  {
-    "Texto": "história civilização revolução império idade média moderna contemporânea guerra fria iluminismo renascimento colonização independência history civilization revolution empire medieval modern contemporary cold war enlightenment renaissance independence",
+    "Texto": "history medieval modern ancient contemporary",
     "Categoria": "Historia"
   },
   {
-    "Texto": "ancient history medieval history modern history world history revolutions wars empires colonialism civilization historical events",
-    "Categoria": "Historia"
+    "Texto": "physics optics thermodynamics relativity mechanics",
+    "Categoria": "Fisica"
   },
   {
-    "Texto": "geografia mapa território relevo clima população globalização cartografia urbanização agricultura industrialização geography map territory climate globalization resources agriculture urbanization",
+    "Texto": "chemistry biochemistry organic inorganic physical",
+    "Categoria": "Quimica"
+  },
+  {
+    "Texto": "neuroscience brain behavior cognition neural networks",
+    "Categoria": "Neuroscience"
+  },
+  {
+    "Texto": "linguistics phonology morphology syntax semantics",
+    "Categoria": "Linguistica"
+  },
+  {
+    "Texto": "economics macro micro finance markets trade",
+    "Categoria": "Economia"
+  },
+  {
+    "Texto": "environment conservation ecology climate sustainability",
+    "Categoria": "Meio Ambiente"
+  },
+  {
+    "Texto": "art painting drawing sculpture creativity design",
+    "Categoria": "Arte"
+  },
+  {
+    "Texto": "literature novels poetry short stories fiction",
+    "Categoria": "Literatura"
+  },
+  {
+    "Texto": "geography maps climate countries urban planning",
     "Categoria": "Geografia"
   },
   {
-    "Texto": "physical geography human geography climate maps cartography population urbanization resources environment earth science",
-    "Categoria": "Geografia"
+    "Texto": "medicine anatomy physiology surgery pharmacology",
+    "Categoria": "Medicina"
   },
   {
-    "Texto": "filosofia ética lógica metafísica epistemologia existencialismo racionalismo empirismo philosophy ethics logic metaphysics epistemology existentialism rationalism empiricism plato aristotle kant nietzsche",
-    "Categoria": "Filosofia"
-  },
-  {
-    "Texto": "philosophy ethics logic metaphysics epistemology existentialism rationalism empiricism ancient philosophy modern philosophy critical thinking",
-    "Categoria": "Filosofia"
-  },
-  {
-    "Texto": "direito legislação justiça contrato constituição penal civil processo jurisprudência tribunal advocacia juiz law justice constitution contract civil criminal court legal lawyer trial",
+    "Texto": "law legal rights justice courts legislation",
     "Categoria": "Direito"
   },
   {
-    "Texto": "civil law criminal law constitutional law legal studies litigation legislation court legal system jurisprudence legal practice",
-    "Categoria": "Direito"
+    "Texto": "politics diplomacy government policy elections",
+    "Categoria": "Politica"
+  },
+  {
+    "Texto": "robotics automation ai machine learning sensors programming",
+    "Categoria": "Robótica"
+  },
+  {
+    "Texto": "data science big data statistics analytics modeling",
+    "Categoria": "DataScience"
+  },
+  {
+    "Texto": "cybersecurity networks encryption hacking safety privacy",
+    "Categoria": "Segurança"
+  },
+  {
+    "Texto": "architecture urban design buildings planning",
+    "Categoria": "Arquitetura"
+  },
+  {
+    "Texto": "music instruments theory composition sound",
+    "Categoria": "Musica"
+  },
+  {
+    "Texto": "theater acting stage performance drama",
+    "Categoria": "Teatro"
+  },
+  {
+    "Texto": "cinema movies directing film screenwriting",
+    "Categoria": "Cinema"
   }
 ]
